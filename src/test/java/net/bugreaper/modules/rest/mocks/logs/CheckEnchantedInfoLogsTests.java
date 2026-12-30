@@ -33,6 +33,10 @@ class CheckEnchantedInfoLogsTests extends PreSetup {
         logWatcher.detach();
     }
 
+    @BeforeAll
+    static void cleanResults() {
+        AllureResultLoader.cleanResultsDir();
+    }
 
     @Test
     @Order(1)
@@ -164,16 +168,34 @@ class CheckEnchantedInfoLogsTests extends PreSetup {
                           "text": "some text"
                         }
                         ========================
-                        $: property 'id' is not defined in the schema and the schema does not allow additional properties
-                        $: property 'text' is not defined in the schema and the schema does not allow additional properties
-                        """)
+                        
+                        Expected: The content to match the given JSON schema.
+                        error: object instance has properties which are not allowed by the schema: ["id","text"]
+                            level: "error"
+                            schema: {"loadingURI":"#","pointer":""}
+                            instance: {"pointer":""}
+                            domain: "validation"
+                            keyword: "additionalProperties"
+                            unwanted: ["id","text"]
+                        
+                             but: was "{\\n  \\"id\\": 3,\\n  \\"text\\": \\"some text\\"\\n}\"""")
                 .hasAttachment("jsonSchema validate №2 failed:","""
                         
                         Actual body
                         {"id_wrong": "text"}
                         ========================
-                        $.id_wrong: string found, integer expected
-                        """)
+                        
+                        Expected: The content to match the given JSON schema.
+                        error: instance type (string) does not match any allowed primitive type (allowed: ["integer"])
+                            level: "error"
+                            schema: {"loadingURI":"#","pointer":"/properties/id_wrong"}
+                            instance: {"pointer":"/id_wrong"}
+                            domain: "validation"
+                            keyword: "type"
+                            found: "string"
+                            expected: ["integer"]
+                        
+                             but: was "{\\"id_wrong\\": \\"text\\"}\"""")
 
                 .hasAttachment("jsonSchema validate №3 passed:","""
                         

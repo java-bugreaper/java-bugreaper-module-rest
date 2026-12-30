@@ -104,4 +104,23 @@ class ApiBaseMethodsTests extends PreSetup {
 
         verifyMockMethod("HEAD", 1);
     }
+
+    @Test
+    void testQuery() {
+        api.sendQuery(endpoint)
+                .seeResponseCodeIs(200);
+
+        verifyMockMethod("QUERY", 1);
+    }
+
+    @Test
+    void testQueryBody() {
+        api.sendQuery(endpoint,
+                        """
+                                {"id": 1}""")
+                .seeResponseCodeIs(200);
+
+        verifyMockMethodBody("QUERY", 1, 1);
+    }
+
 }

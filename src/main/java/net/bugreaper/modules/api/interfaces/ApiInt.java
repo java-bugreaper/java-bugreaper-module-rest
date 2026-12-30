@@ -24,6 +24,24 @@ public interface ApiInt {
      */
     AssertableResponse sendHead(String path);
 
+
+    /**
+     * Send QUERY request with body
+     *
+     * @param path String with path (/api/user1)
+     * @param body String with body
+     * @return {@link AssertableResponse} containing the response
+     */
+    AssertableResponse sendQuery(String path, Object body);
+
+    /**
+     * Send QUERY request without body
+     *
+     * @param path String with path (/api/user1)
+     * @return {@link AssertableResponse} containing the response
+     */
+    AssertableResponse sendQuery(String path);
+
     /**
      * Send OPTIONS request
      *

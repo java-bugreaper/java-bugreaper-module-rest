@@ -1,7 +1,5 @@
 package net.bugreaper.modules.mocks.asserts;
 
-import com.networknt.schema.JsonSchemaFactory;
-import com.networknt.schema.SpecVersion;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 
 import java.util.List;
@@ -48,7 +46,6 @@ public final class ListAssertsEvery {
      */
     public static String[][] everyJsonSchemaAsserBuilder(String expectedSchema, List<String> actualList) {
 
-        JsonSchemaFactory factory = JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V4);
 
         final int REQUESTS_COUNT = actualList.size();
 
@@ -57,7 +54,7 @@ public final class ListAssertsEvery {
         for (int i = 0; i < REQUESTS_COUNT; i++) {
             String[] add;
 
-            String oneAssertResult = assertSchemaMethod(expectedSchema, actualList.get(i), factory, true);
+            String oneAssertResult = assertSchemaMethod(expectedSchema, actualList.get(i), true);
 
             if (oneAssertResult != null) {
                 add = new String[]{String.valueOf(i + 1), "failed", oneAssertResult};
