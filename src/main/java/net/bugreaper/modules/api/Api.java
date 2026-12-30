@@ -15,6 +15,7 @@
  */
 package net.bugreaper.modules.api;
 
+import io.qameta.allure.Param;
 import net.bugreaper.core.config.YamlUtils;
 import net.bugreaper.modules.api.assertable.AssertableResponse;
 import net.bugreaper.modules.api.interfaces.ApiConfig;
@@ -25,6 +26,7 @@ import io.restassured.http.ContentType;
 
 import java.util.Map;
 
+import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static net.bugreaper.core.config.YamlUtils.getConfigMapValueByPath;
 import static net.bugreaper.modules.api.logger.Log.LOGGER;
 
@@ -326,6 +328,22 @@ public class Api implements ApiInt, ApiConfig {
     }
 
     @Override
+    @Step("(API) Send QUERY {path}")
+    public AssertableResponse sendQuery(String path) {
+        return new AssertableResponse(apiApiHelper.buildRequest()
+                .when()
+                .query(path));
+    }
+    @Override
+    @Step("(API) Send QUERY {path}")
+    public AssertableResponse sendQuery(String path, @Param(mode = HIDDEN) Object body) {
+        return new AssertableResponse(apiApiHelper.buildRequest()
+                .body(body)
+                .when()
+                .query(path));
+    }
+
+    @Override
     @Step("(API) Send HEAD {path}")
     public AssertableResponse sendHead(String path) {
         return new AssertableResponse(apiApiHelper.buildRequest()
@@ -343,7 +361,7 @@ public class Api implements ApiInt, ApiConfig {
 
     @Override
     @Step("(API) Send POST {path}")
-    public AssertableResponse sendPost(String path, Object body) {
+    public AssertableResponse sendPost(String path, @Param(mode = HIDDEN) Object body) {
         return new AssertableResponse(apiApiHelper.buildRequest()
                 .body(body)
                 .when()
@@ -360,7 +378,7 @@ public class Api implements ApiInt, ApiConfig {
 
     @Override
     @Step("(API) Send PUT {path}")
-    public AssertableResponse sendPut(String path, Object body) {
+    public AssertableResponse sendPut(String path, @Param(mode = HIDDEN) Object body) {
         return new AssertableResponse(apiApiHelper.buildRequest()
                 .body(body)
                 .when()
@@ -377,7 +395,7 @@ public class Api implements ApiInt, ApiConfig {
 
     @Override
     @Step("(API) Send PATCH {path}")
-    public AssertableResponse sendPatch(String path, Object body) {
+    public AssertableResponse sendPatch(String path, @Param(mode = HIDDEN) Object body) {
         return new AssertableResponse(apiApiHelper.buildRequest()
                 .body(body)
                 .when()
@@ -386,7 +404,7 @@ public class Api implements ApiInt, ApiConfig {
 
     @Override
     @Step("(API) Send DELETE {path}")
-    public AssertableResponse sendDelete(String path, Object body) {
+    public AssertableResponse sendDelete(String path, @Param(mode = HIDDEN) Object body) {
         return new AssertableResponse(apiApiHelper.buildRequest()
                 .body(body)
                 .when()

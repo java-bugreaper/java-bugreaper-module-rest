@@ -1,7 +1,5 @@
 package net.bugreaper.modules.mocks.asserts;
 
-import com.networknt.schema.JsonSchemaFactory;
-import com.networknt.schema.SpecVersion;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -31,20 +29,19 @@ public final class ListAsserts {
 
     }
 
-    private static StringBuilder listJsonSchemaBuilder(String expectedSchema, List<String> actualList) {
+    private static StringBuilder listJsonSchemaBuilder(
+            String expectedSchema,
+            List<String> actualList) {
 
         StringBuilder trace = traceInit(actualList);
-
-        JsonSchemaFactory factory = JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V4);
-
         int num = 0;
+
         for (String actual : actualList) {
             try {
-                assertSchemaMethod(expectedSchema, actual, factory, false);
+                assertSchemaMethod(expectedSchema, actual, false);
                 return null;
             } catch (AssertionError | IllegalArgumentException ex) {
-                num = num + 1;
-                trace = traceNumBuilder(trace, num, ex.getMessage());
+                trace = traceNumBuilder(trace, ++num, ex.getMessage());
             }
         }
 

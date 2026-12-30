@@ -13,13 +13,14 @@ import java.util.Objects;
 public class SetupMockserver {
 
     private static final String STABLE_VERSION = "mockserver/mockserver:5.15.0";
-    private static final String LATEST_VERSION = "mockserver/mockserver:8.0.0";
+    private static final String LATEST_VERSION = "mockserver/mockserver:9.4.1";
 
     private static final String DOCKER_IMAGE = resolveDockerImage();
 
 
     private static final MockServerContainer MOCKSERVER_CONTAINER = new MockServerContainer(
             DockerImageName.parse(DOCKER_IMAGE))
+            .withEnv("MOCKSERVER_ASSUME_ALL_REQUESTS_ARE_HTTP", "true")
             .withCreateContainerCmdModifier(cmd -> Objects.requireNonNull(cmd.getHostConfig()).withPortBindings(
                     new PortBinding(Ports.Binding.bindPort(1082), new ExposedPort(1080))
             ));
